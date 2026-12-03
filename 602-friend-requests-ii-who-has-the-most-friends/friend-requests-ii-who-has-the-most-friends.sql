@@ -1,5 +1,7 @@
--- Write your PostgreSQL query statement below
-WITH friends AS (
+# Write your MySQL query statement below
+
+SELECT id, COUNT(*) AS num
+FROM (
     SELECT requester_id AS id
     FROM RequestAccepted
 
@@ -7,13 +9,7 @@ WITH friends AS (
 
     SELECT accepter_id AS id
     FROM RequestAccepted
-),
-friend_count AS (
-    SELECT id, COUNT(*) AS num
-    FROM friends
-    GROUP BY id
-)
-SELECT id, num
-FROM friend_count
+) AS friends
+GROUP BY id
 ORDER BY num DESC
 LIMIT 1;
